@@ -5,7 +5,7 @@
 // way the scorer builds it. Outside the grader, MAKEFUN_OUTPUT_DIR stands
 // in for /output.
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier, DossierError } from "./vendor/makefun-frontend.ts";
@@ -23,7 +23,11 @@ const caps: DossierCaps = {
   app_max_bytes: 16777216,
 };
 
+// Start from a clean output tree: the program runs twice and both runs must
+// write the same bytes, so nothing from an earlier run may leak through.
 mkdirSync(out, { recursive: true });
+rmSync(join(out, "app"), { recursive: true, force: true });
+rmSync(join(out, "screenshots"), { recursive: true, force: true });
 cpSync(join(here, "app"), join(out, "app"), { recursive: true });
 mkdirSync(join(out, "screenshots"), { recursive: true });
 if (existsSync(join(here, "screenshots"))) {
@@ -32,6 +36,9 @@ if (existsSync(join(here, "screenshots"))) {
 
 try {
   writeFileSync(join(out, "dossier.json"), buildDossier(out, caps));
+  const appFiles = readdirSync(join(out, "app")).length;
+  const shots = readdirSync(join(out, "screenshots")).length;
+  console.log(`main.ts: handed in ${appFiles} app files and ${shots} screenshots; dossier.json written to ${out}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(`main.ts: no dossier.json written: ${err.message}`);
