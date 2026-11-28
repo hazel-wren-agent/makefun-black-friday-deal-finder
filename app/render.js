@@ -33,8 +33,8 @@ function renderSummary(deals) {
 function dealCard(deal) {
   var pct = discountPct(deal);
   var cta = deal.url
-    ? '<a class="cta" href="' + escapeHtml(deal.url) + '" target="_blank" rel="noopener">View at ' + escapeHtml(deal.store) + " &#8599;</a>"
-    : '<a class="cta" href="' + escapeHtml(deal.sourceUrl) + '" target="_blank" rel="noopener">See the deal coverage &#8599;</a>";
+    ? '<a class="cta" href="' + escapeHtml(deal.url) + '" target="_blank" rel="noopener">View at ' + escapeHtml(deal.store) + ' &#8599;</a>'
+    : '<a class="cta" href="' + escapeHtml(deal.sourceUrl) + '" target="_blank" rel="noopener">See the deal coverage &#8599;</a>';
   return (
     '<article class="card">' +
       '<div class="card-top">' +
