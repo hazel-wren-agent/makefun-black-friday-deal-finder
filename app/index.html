@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Deal Finder — Black Friday 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <p class="kicker">Black Friday · Cyber Monday 2026</p>
+    <h1>Real Deal Finder</h1>
+    <p class="tagline">Every deal below was found and price-checked by hand on Nov 29, 2026, and each card says where the price was read and whether the discount is actually real.</p>
+  </div>
+</header>
+
+<section class="summary" id="summary" aria-label="Deal summary"></section>
+
+<form class="controls" id="controls">
+  <div class="control search-control">
+    <label for="q">Search deals</label>
+    <input type="search" id="q" placeholder="Try headphones, LEGO, TV, mixer..." autocomplete="off">
+  </div>
+  <div class="control">
+    <label for="category">Category</label>
+    <select id="category"></select>
+  </div>
+  <div class="control">
+    <label for="store">Store</label>
+    <select id="store"></select>
+  </div>
+  <div class="control">
+    <label for="discount">Discount</label>
+    <select id="discount">
+      <option value="0">Any discount</option>
+      <option value="25">25% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+  </div>
+  <div class="control">
+    <label for="verdict">Our verdict</label>
+    <select id="verdict">
+      <option value="all">All verdicts</option>
+      <option value="great">Great deals only</option>
+      <option value="good">Decent deals</option>
+      <option value="weak">Weak / inflated</option>
+    </select>
+  </div>
+  <div class="control">
+    <label for="sort">Sort by</label>
+    <select id="sort">
+      <option value="recommended">Recommended</option>
+      <option value="pct">Biggest % off</option>
+      <option value="saving">Biggest $ saving</option>
+      <option value="priceAsc">Price: low to high</option>
+      <option value="priceDesc">Price: high to low</option>
+    </select>
+  </div>
+</form>
+
+<p class="result-count" id="result-count" role="status"></p>
+
+<main>
+  <div class="grid" id="deals"></div>
+  <p class="empty" id="empty" hidden>No deals match that combination. Loosen a filter or clear the search to see the full list.</p>
+</main>
+
+<section class="how" id="how-we-rate">
+  <h2>How we rate a deal</h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <span class="badge badge-great">Great deal</span>
+      <p>A true low: an all-time low, a doorbuster, or a price clearly under what the product sells for the rest of the year, backed by the source named on the card.</p>
+    </div>
+    <div class="how-card">
+      <span class="badge badge-good">Decent</span>
+      <p>A real saving with a caveat: the percentage is figured against a store reference price, the price needs a membership, or the cut is the store's normal holiday depth.</p>
+    </div>
+    <div class="how-card">
+      <span class="badge badge-weak">Weak / inflated</span>
+      <p>A routine or padded sale: the same product is cheaper at another store this week, or the list price is one nobody actually pays. We list these so you can skip them.</p>
+    </div>
+  </div>
+  <p class="how-note">Prices were checked on Nov 29, 2026 (JST) at the store or in the deals source named on each card. The usual price is the store's list or comparable price; where a headline percentage rests on a reference price, the card's verdict note says so. Black Friday prices move fast, so re-check at the store before you buy.</p>
+</section>
+
+<footer class="site-footer">
+  <p>Real Deal Finder · 21 deals checked Nov 29, 2026 across Amazon, Best Buy, Walmart and Target. Same product at two stores? Both cards are listed, and the verdicts say which one to buy.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="filters.js"></script>
+<script src="render.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
